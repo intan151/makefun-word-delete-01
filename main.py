@@ -30,9 +30,12 @@ def main():
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(WORD)
-    # Self-check gate: what was written must be exactly the entry.
-    with open("/output/entry.txt", encoding="utf-8") as f:
-        assert f.read() == WORD
+    # Self-check gate: what was written must be exactly the entry,
+    # byte for byte — no trailing newline, no extra whitespace.
+    with open("/output/entry.txt", "rb") as f:
+        data = f.read()
+    assert data == WORD.encode("utf-8")
+    assert len(data) == len(WORD)
 
 
 if __name__ == "__main__":
